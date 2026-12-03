@@ -98,7 +98,7 @@
   document.querySelectorAll(".al[data-logo]").forEach(el => {
     const id = el.dataset.logo, nombre = el.textContent;
     const prueba = ext => new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = "assets/logos/" + id + "." + ext; });
-    prueba("svg").catch(() => prueba("png")).then(im => {
+    prueba("png").catch(() => prueba("svg")).then(im => {
       document.querySelectorAll('.al[data-logo="' + id + '"]').forEach(e => { const c = im.cloneNode(); c.alt = nombre; c.decoding = "async"; e.textContent = ""; e.appendChild(c); });
     }).catch(() => {});
   });
