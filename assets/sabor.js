@@ -47,38 +47,61 @@
     addEventListener("scroll", dibuja, { passive: true }); addEventListener("resize", dibuja); dibuja();
   }
 
-  // ---------- Proceso: la fase activa sigue al scroll; un clic la fija ----------
-  const sec = document.getElementById("proceso");
-  if (sec) {
-    const fs = [...sec.querySelectorAll(".fase")], nom = document.getElementById("procNom"), num = document.getElementById("procNum");
-    let fija = 0, actual = 0;
-    const pon = n => {
-      if (n === actual) return; actual = n; window.xfFase = n;
-      fs.forEach(f => f.classList.toggle("on", +f.dataset.f === n));
-      const f = fs[n - 1]; num.textContent = "0" + n; nom.textContent = f.querySelector("h3").textContent;
-      if (window.xformProceso) window.xformProceso.fase(n);
+  // ---------- Proceso: del terreno a la obra. Cada fase entra con un barrido y una línea lima ----------
+  const pista = document.getElementById("procPista");
+  if (pista) {
+    const imgs = [...pista.querySelectorAll(".pf")], tabs = [...pista.querySelectorAll(".ptab")], lin = [...pista.querySelectorAll(".pl")];
+    const scan = pista.querySelector(".proc-scan"), N = imgs.length;
+    let actual = 0;
+    const marca = n => {
+      if (n === actual) return; actual = n;
+      tabs.forEach(t => { const on = +t.dataset.f === n; t.classList.toggle("on", on); t.setAttribute("aria-pressed", on); });
+      lin.forEach(l => l.classList.toggle("on", +l.dataset.f === n));
     };
-    fs.forEach(f => {
-      const go = () => { fija = performance.now() + 5000; pon(+f.dataset.f); };
-      f.addEventListener("click", go); f.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
-    });
-    const porScroll = () => {
-      if (performance.now() < fija) return;
-      const y = innerHeight * .5; let mejor = 1, d = Infinity;
-      fs.forEach(f => { const r = f.getBoundingClientRect(), c = r.top + r.height / 2, dd = Math.abs(c - y); if (dd < d) { d = dd; mejor = +f.dataset.f; } });
-      pon(mejor);
+    const pinta = t => { // t va de 0 a N-1
+      for (let k = 1; k < N; k++) {
+        const r = Math.max(0, Math.min(1, t - (k - 1)));
+        const im = imgs[k];
+        im.style.clipPath = r <= 0 ? "inset(0 100% 0 0)" : r >= 1 ? "none" : "inset(0 " + ((1 - r) * 100).toFixed(2) + "% 0 0)";
+        im.style.transform = "scale(" + (1.04 - .04 * r).toFixed(4) + ")";
+      }
+      const k = Math.min(N - 1, Math.floor(t)), r = t - k;
+      if (scan) {
+        const vivo = k < N - 1 && r > .02 && r < .98;
+        scan.style.opacity = vivo ? 1 : 0;
+        if (vivo) scan.style.left = (r * 100).toFixed(2) + "%";
+      }
+      tabs.forEach((tb, i) => tb.style.setProperty("--p", Math.max(0, Math.min(1, t - i + 1)).toFixed(3)));
+      marca(Math.min(N, Math.floor(t + .5) + 1));
     };
-    addEventListener("scroll", porScroll, { passive: true }); pon(1); actual = 1;
-    // el visor 3D se carga solo cuando la sección se acerca
-    const vista = document.getElementById("procVista");
-    if (vista && "IntersectionObserver" in window) {
-      const io = new IntersectionObserver(es => {
-        if (!es[0].isIntersecting) return; io.disconnect();
-        import("./proceso3d.mjs?v=20261022f").catch(e => { vista.classList.add("error"); console.warn("Proceso 3D:", e && e.message); });
-      }, { rootMargin: "700px 0px" });
-      io.observe(vista);
+    const progreso = () => {
+      const r = pista.getBoundingClientRect(), largo = r.height - innerHeight;
+      return largo > 0 ? Math.max(0, Math.min(1, -r.top / largo)) : 0;
+    };
+    const anima = () => pinta(progreso() * (N - 1) * 1.08 - .04);
+    if (quieto) {
+      const fija = n => { imgs.forEach((im, i) => { im.style.clipPath = i < n ? "none" : "inset(0 100% 0 0)"; im.style.transform = "none"; }); actual = 0; marca(n); };
+      tabs.forEach(t => t.addEventListener("click", () => fija(+t.dataset.f))); fija(1);
+    } else {
+      let pend = false;
+      addEventListener("scroll", () => { if (!pend) { pend = true; requestAnimationFrame(() => { pend = false; anima(); }); } }, { passive: true });
+      addEventListener("resize", anima); anima();
+      tabs.forEach(t => t.addEventListener("click", () => {
+        const n = +t.dataset.f, largo = pista.offsetHeight - innerHeight;
+        const objetivo = pista.getBoundingClientRect().top + scrollY + largo * Math.min(1, (n - 1 + .04) / ((N - 1) * 1.08));
+        scrollTo({ top: objetivo, behavior: "smooth" });
+      }));
     }
   }
+
+  // ---------- clientes y aliados: si existe el logo en assets/logos, reemplaza el nombre ----------
+  document.querySelectorAll(".al[data-logo]").forEach(el => {
+    const id = el.dataset.logo, nombre = el.textContent;
+    const prueba = ext => new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = "assets/logos/" + id + "." + ext; });
+    prueba("svg").catch(() => prueba("png")).then(im => {
+      document.querySelectorAll('.al[data-logo="' + id + '"]').forEach(e => { const c = im.cloneNode(); c.alt = nombre; c.decoding = "async"; e.textContent = ""; e.appendChild(c); });
+    }).catch(() => {});
+  });
 
   // ---------- fotos de proyectos y fases: escalonadas ----------
   document.querySelectorAll(".cards .card").forEach((c, i) => c.style.setProperty("--d", (i % 3) * 0.12 + "s"));

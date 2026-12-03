@@ -636,6 +636,65 @@ section{padding:clamp(52px,6vw,88px) 0}
 .salto:focus{top:12px}
 .vid-pausa{position:absolute;right:var(--gut);top:92px;z-index:2;background:rgba(17,17,17,.4);border:1px solid rgba(241,240,236,.25);color:var(--paper);font:inherit;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:7px 11px;cursor:pointer} /* taste-skill-ignore: botón de pausa del video */
 .vid-pausa:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+
+/* ---------- v6 · 3 dic: la firma sobre render ---------- */
+.firma2{position:relative;min-height:min(100svh,980px);display:flex;align-items:flex-end;overflow:hidden;background:#111;color:var(--paper);padding:clamp(120px,14vw,200px) 0 clamp(56px,6vw,88px)}
+.f2-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.f2-velo{position:absolute;inset:0;background:linear-gradient(0deg,rgba(17,17,17,.92) 0%,rgba(17,17,17,.55) 42%,rgba(17,17,17,.08) 78%)} /* taste-skill-ignore: velo sobre render */
+.f2-txt{position:relative;z-index:1}
+.firma2 h2{font-size:clamp(48px,7.4vw,120px);font-weight:700;letter-spacing:-.035em;line-height:.95;max-width:10ch;color:#fff}
+.f2-lead{font-size:clamp(18px,1.6vw,22px);color:#E2E1DC;margin-top:22px;max-width:36ch;line-height:1.45}
+.f2-pilares{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px);margin-top:clamp(40px,6vw,80px)}
+.f2-pilares h3{font-size:clamp(18px,1.5vw,22px);font-weight:700;color:#fff}
+.f2-pilares p{font-size:16px;color:#CFCEC9;margin-top:8px;max-width:30ch;line-height:1.5}
+.f2-pie{position:absolute;right:var(--gut);top:96px;z-index:1;font-size:13px;color:rgba(241,240,236,.72)}
+@media (max-width:760px){.f2-pilares{grid-template-columns:1fr;gap:18px}.f2-pie{top:auto;bottom:14px;left:var(--gut);right:auto}.firma2{padding-bottom:64px}}
+
+/* ---------- v6 · 3 dic: proceso, del terreno a la obra ---------- */
+.proc{background:#fff;color:var(--ink)}
+.proc-pista{height:400vh;position:relative}
+.proc-esc{position:sticky;top:0;height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:88px 0 22px;overflow:hidden}
+.proc-cab{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.proc h2{font-size:clamp(36px,4.6vw,72px);font-weight:700;letter-spacing:-.03em;line-height:1}
+.proc-lineas{display:grid;flex:1 1 300px;max-width:30ch;font-size:clamp(17px,1.4vw,20px);color:#3B3B3B}
+.pl{grid-area:1/1;align-self:end;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s}
+.pl.on{opacity:1;transform:none}
+.proc-lienzo{position:relative;margin:clamp(8px,2vw,20px) auto 0;width:min(100%,1180px);height:100%}
+.pf{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;will-change:clip-path,transform}
+.pf[data-f="1"]{clip-path:none}
+.proc-scan{position:absolute;top:8%;bottom:8%;width:2px;background:var(--lime);left:0;opacity:0;pointer-events:none}
+.proc-pie{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.ptabs{display:flex;gap:clamp(14px,2.4vw,36px);flex-wrap:wrap}
+.ptab{font:inherit;font-size:clamp(15px,1.2vw,18px);background:none;border:0;padding:6px 0;cursor:pointer;color:#8A8A8A;position:relative;transition:color .3s}
+.ptab.on{color:var(--ink)}
+.ptab i{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--ink);transform:scaleX(var(--p,0));transform-origin:0 50%}
+.ptab:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.proc-cred{font-size:13px;color:#6A6A6A}
+@media (max-width:900px){.proc-pista{height:320vh}.proc-esc{padding-top:80px}.proc-lienzo{transform:scale(1.34);transform-origin:50% 55%}.proc-cab{flex-direction:column;align-items:flex-start;gap:10px}.proc-lineas{flex:none;width:100%}.proc-cred{display:none}}
+@media (prefers-reduced-motion:reduce){.proc-pista{height:auto}.proc-esc{position:relative;height:auto;min-height:88svh}.proc-lienzo{aspect-ratio:16/10;height:auto}}
+
+/* ---------- v6 · 3 dic: interiorismo compacto ---------- */
+.int-mundo{padding:clamp(56px,6vw,96px) 0 clamp(48px,5vw,80px)}
+.int-resumen{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);margin-top:clamp(40px,5vw,72px)}
+.int-resumen h3{font-size:15px;font-weight:400;color:#A9A8A3}
+.ir-lista{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-wrap:wrap;gap:6px 0;font-size:clamp(20px,1.9vw,28px);font-weight:300;color:var(--paper);letter-spacing:-.01em}
+.ir-lista li:not(:last-child)::after{content:"·";margin:0 .45em;color:#6A6C72}
+.ir-pasos li{font-weight:700}
+.int-cta{margin-top:clamp(40px,5vw,72px)}
+@media (max-width:760px){.int-resumen{grid-template-columns:1fr}}
+
+/* ---------- v6 · 3 dic: clientes y aliados ---------- */
+.aliados{margin-top:clamp(48px,6vw,80px)}
+.aliados h3{font-size:15px;font-weight:400;color:var(--muted)}
+.al-banda{overflow:hidden;margin-top:18px;padding:clamp(18px,2.4vw,30px) 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)} /* taste-skill-ignore: fundido de los bordes de la banda */
+.al-pista{display:flex;width:max-content;animation:al-corre 38s linear infinite}
+.al-banda:hover .al-pista{animation-play-state:paused}
+.al,.al-copia{display:flex;align-items:center}
+.al{flex:none;height:44px;padding:0 clamp(28px,3.6vw,56px);font-size:clamp(20px,1.8vw,26px);font-weight:700;letter-spacing:-.01em;color:#CFCEC9;white-space:nowrap}
+.al img{height:100%;width:auto;max-width:180px;object-fit:contain;filter:grayscale(1) brightness(1.9);opacity:.82;transition:opacity .3s,filter .3s}
+.al img:hover{opacity:1;filter:none}
+@keyframes al-corre{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.al-pista{animation:none;flex-wrap:wrap}.al-copia{display:none}}
 </style>
 </head>
 <body>
@@ -726,23 +785,9 @@ section{padding:clamp(52px,6vw,88px) 0}
       <figure class="atm-foto" id="atmFoto"><figcaption id="atmPie"></figcaption></figure>
     </div>
 
-    <div class="int-escalas">
-      <ul class="esc">
-        <li class="rv"><h3>Vivienda</h3><p>Casas y apartamentos hechos a la medida de quien los vive.</p></li>
-        <li class="rv"><h3>Hospitality</h3><p>Hoteles, clubes y restaurantes donde la experiencia empieza en el umbral.</p></li>
-        <li class="rv"><h3>Amenidades y lobbies</h3><p>El primer recuerdo de un edificio y el lugar donde su comunidad se encuentra.</p></li>
-        <li class="rv"><h3>Espacios de trabajo</h3><p>Oficinas que acompañan la manera en que hoy trabajan los equipos.</p></li>
-        <li class="rv"><h3>La marca en el espacio</h3><p>Locales y salas de ventas donde una marca se vuelve lugar.</p></li>
-      </ul>
-    </div>
-
-    <div class="int-proceso">
-      <ol class="pasos">
-        <li class="rv"><h3>Imaginar</h3><p>Leemos el lugar y a quien lo habita. De ahí sale la atmósfera y la historia que el espacio va a contar.</p></li>
-        <li class="rv"><h3>Elegir</h3><p>Armamos la carta de materiales con muestras reales y la referencia de cada proveedor, antes del primer render.</p></li>
-        <li class="rv"><h3>Dibujar</h3><p>Planos de detalle, mobiliario a medida, iluminación y renders que anticipan el resultado.</p></li>
-        <li class="rv"><h3>Habitar</h3><p>Acompañamos la obra y el montaje hasta que el espacio queda listo para vivirse.</p></li>
-      </ol>
+    <div class="int-resumen">
+      <div class="rv"><h3>Qué diseñamos</h3><ul class="ir-lista"><li>Vivienda</li><li>Hospitality</li><li>Amenidades y lobbies</li><li>Espacios de trabajo</li><li>La marca en el espacio</li></ul></div>
+      <div class="rv"><h3>Cómo</h3><ul class="ir-lista ir-pasos"><li>Imaginar</li><li>Elegir</li><li>Dibujar</li><li>Habitar</li></ul></div>
     </div>
 
     <div class="int-cta rv">
@@ -753,18 +798,19 @@ section{padding:clamp(52px,6vw,88px) 0}
 </section>
 
 <!-- 03 FIRMA -->
-<section class="light firma" id="firma">
-  <div class="wrap fgrid">
-    <div class="fizq">
-      <h2 class="rv">Lugares para habitar</h2>
-      <p class="lead rv">Transformamos predios y espacios en lugares que las personas quieren habitar.</p>
-    </div>
-    <div class="fder">
-      <article class="pilar rv"><p class="pk">Una sola mesa</p><p class="pt">X.FORM es un estudio de arquitectura en Bogotá. Reunimos estrategia, diseño, técnica y desarrollo en una misma mesa, en equilibrio con el entorno y con la cultura de cada lugar.</p></article>
-      <article class="pilar rv"><p class="pk">Contigo, de principio a fin</p><p class="pt">Cada proyecto lo construimos contigo. Desde la primera pregunta (qué cabe, qué conviene, qué historia quiere contar el lugar) hasta el día en que alguien lo habita.</p></article>
-      <article class="pilar rv"><p class="pk">Rigor y valor</p><p class="pt">Trabajamos con rigor técnico y viabilidad económica para dejar entornos más sostenibles y más valiosos. La forma que toma una decisión bien tomada va más allá del diseño.</p></article>
+<section class="firma2" id="firma" data-oscuro>
+  <img class="f2-img" src="assets/img/cayetana-villa-macarella-3.webp" srcset="assets/img/cayetana-villa-macarella-3-960.webp 960w, assets/img/cayetana-villa-macarella-3.webp 1600w" sizes="100vw" alt="Villa Macarella de noche, con dos personas llegando · Cayetana, Barú" loading="lazy" decoding="async">
+  <div class="f2-velo" aria-hidden="true"></div>
+  <div class="wrap f2-txt">
+    <h2 class="rv">Lugares para habitar</h2>
+    <p class="f2-lead rv">Transformamos predios y espacios en lugares que las personas quieren habitar.</p>
+    <div class="f2-pilares">
+      <article class="rv"><h3>Una sola mesa</h3><p>Estrategia, diseño, técnica y desarrollo, juntos desde el primer trazo.</p></article>
+      <article class="rv"><h3>Contigo, de principio a fin</h3><p>De la primera pregunta al día en que alguien lo habita.</p></article>
+      <article class="rv"><h3>Rigor y valor</h3><p>Viabilidad técnica y económica para lugares que valen más.</p></article>
     </div>
   </div>
+  <p class="f2-pie">Villa Macarella · Cayetana, Barú · Render con retoque de IA</p>
 </section>
 
 <!-- 02 SERVICIOS -->
@@ -780,21 +826,12 @@ section{padding:clamp(52px,6vw,88px) 0}
 </section>
 
 <!-- 03 PROCESO -->
-<section class="white" id="proceso">
-  <div class="wrap pgrid">
-    <div class="pizq">
-      <h2 class="rv">Cuatro fases, un mismo hilo</h2>
-      <figure class="pvista">
-        <p class="pfase" aria-live="polite"><!-- taste-skill-ignore: el orden de las fases es información --><b id="procNum">01</b> <span id="procNom">Estrategia</span></p>
-        <div class="pcanvas" id="procVista" aria-label="Modelo 3D de la Villa Eivissa que cambia con cada fase"><img class="preal" src="assets/img/eivissa-flotante.webp?v=20261022b" alt="Villa Eivissa · Cayetana, Barú" loading="lazy"><span class="pia">Render con retoque de IA</span></div>
-        <figcaption>Villa Eivissa · Cayetana, Barú · Modelo 3D X.FORM</figcaption>
-      </figure>
-    </div>
-    <div class="fases" role="list">
-      <div class="fase on" role="listitem" tabindex="0" data-f="1"><span class="num">FASE 01</span><h3>Estrategia</h3><p>Escuchamos el terreno y te escuchamos a ti. Definimos la visión y los criterios que van a sostener cada decisión que venga después.</p></div>
-      <div class="fase" role="listitem" tabindex="0" data-f="2"><span class="num">FASE 02</span><h3>Concepto</h3><p>La estrategia se vuelve idea arquitectónica: una forma propia de recibir la luz, de llegar y de recorrerse.</p></div>
-      <div class="fase" role="listitem" tabindex="0" data-f="3"><span class="num">FASE 03</span><h3>Desarrollo</h3><p>La idea se vuelve técnica. Coordinamos estructura, redes y detalle, versión tras versión, hasta que el proyecto se puede construir y conserva su carácter.</p></div>
-      <div class="fase" role="listitem" tabindex="0" data-f="4"><span class="num">FASE 04</span><h3>Ejecución</h3><p>Estamos en la obra hasta la entrega. Cada material que llega al sitio se revisa contra la idea que lo hizo nacer.</p></div>
+<section class="proc" id="proceso">
+  <div class="proc-pista" id="procPista">
+    <div class="proc-esc">
+      <div class="wrap proc-cab"><h2 class="rv">Del terreno a la obra</h2><div class="proc-lineas" aria-live="polite"><p class="pl on" data-f="1">Leemos el terreno y lo que quieres lograr.</p><p class="pl" data-f="2">La idea toma forma: luz, llegada y recorrido.</p><p class="pl" data-f="3">La idea se vuelve técnica sin perder su carácter.</p><p class="pl" data-f="4">Acompañamos la obra hasta la entrega.</p></div></div>
+      <div class="proc-lienzo" id="procLienzo"><img class="pf on" data-f="1" src="assets/img/proceso-1.webp" srcset="assets/img/proceso-1-800.webp 800w, assets/img/proceso-1.webp 1223w" sizes="(max-width:900px) 100vw, 70vw" alt="Terreno y lote de la Villa Eivissa en curvas de nivel" loading="lazy" decoding="async"><img class="pf" data-f="2" src="assets/img/proceso-2.webp" srcset="assets/img/proceso-2-800.webp 800w, assets/img/proceso-2.webp 1223w" sizes="(max-width:900px) 100vw, 70vw" alt="Volúmenes del programa de la Villa Eivissa: social, privado y servicio, con las muestras de materiales" loading="lazy" decoding="async"><img class="pf" data-f="3" src="assets/img/proceso-3.webp" srcset="assets/img/proceso-3-800.webp 800w, assets/img/proceso-3.webp 1223w" sizes="(max-width:900px) 100vw, 70vw" alt="Axonometría técnica de la Villa Eivissa en líneas" loading="lazy" decoding="async"><img class="pf" data-f="4" src="assets/img/eivissa-flotante.webp" srcset="assets/img/eivissa-flotante-960.webp 960w, assets/img/eivissa-flotante.webp 1600w" sizes="(max-width:900px) 100vw, 70vw" alt="Render de la Villa Eivissa con la piscina · Cayetana, Barú" loading="lazy" decoding="async"><i class="proc-scan" aria-hidden="true"></i></div>
+      <div class="wrap proc-pie"><div class="ptabs" role="group" aria-label="Fases del proceso"><button type="button" class="ptab on" data-f="1" aria-pressed="true"><span>Estrategia</span><i aria-hidden="true"></i></button><button type="button" class="ptab" data-f="2" aria-pressed="false"><span>Concepto</span><i aria-hidden="true"></i></button><button type="button" class="ptab" data-f="3" aria-pressed="false"><span>Desarrollo</span><i aria-hidden="true"></i></button><button type="button" class="ptab" data-f="4" aria-pressed="false"><span>Ejecución</span><i aria-hidden="true"></i></button></div><p class="proc-cred">Villa Eivissa · Cayetana, Barú · El render lleva retoque de IA</p></div>
     </div>
   </div>
 </section>
@@ -809,7 +846,9 @@ section{padding:clamp(52px,6vw,88px) 0}
       <div class="rv"><b>+50</b><span>Años de experiencia combinada</span></div>
       <div class="rv"><b>+20</b><span>Proyectos</span></div>
     </div>
+    <div class="aliados rv"><h3>Clientes y aliados</h3></div>
   </div>
+  <div class="al-banda" aria-label="Clientes y aliados"><div class="al-pista"><span class="al" data-logo="elemento">Elemento Constructora</span><span class="al" data-logo="vita119">VITA 119</span><span class="al" data-logo="cayetana">Cayetana</span><span class="al" data-logo="ch2">CH2 Constructora</span><span class="al" data-logo="figo">FIGO</span><span class="al" data-logo="zahicons">Zahicons</span><span class="al" data-logo="minima">MÍNIMA</span><span aria-hidden="true" class="al-copia"><span class="al" data-logo="elemento">Elemento Constructora</span><span class="al" data-logo="vita119">VITA 119</span><span class="al" data-logo="cayetana">Cayetana</span><span class="al" data-logo="ch2">CH2 Constructora</span><span class="al" data-logo="figo">FIGO</span><span class="al" data-logo="zahicons">Zahicons</span><span class="al" data-logo="minima">MÍNIMA</span></span></div></div>
 </section>
 
 <!-- 05 MODELO COMERCIAL VIVO · cifras de ejemplo, sin relación con un proyecto real -->
@@ -1311,8 +1350,8 @@ curvas("curvas",.42,true); curvas("curvas2",.5);
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
 <script src="assets/relieve.js?v=20261111c" defer></script>
 <script src="assets/modelo.js?v=20261022e" defer></script>
-<script src="assets/sabor.js?v=20261022d" defer></script>
-<script src="assets/i18n.js?v=20261022a" defer></script>
+<script src="assets/sabor.js?v=20261203a" defer></script>
+<script src="assets/i18n.js?v=20261203a" defer></script>
 <script src="assets/consent.js?v=20261022a" defer></script>
 </body>
 </html>
